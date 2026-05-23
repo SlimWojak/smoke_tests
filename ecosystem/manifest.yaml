@@ -1,0 +1,73 @@
+# Disposable trading ecosystem topology
+# Git = structure + contracts. GitHub Projects = coordination surface.
+# Runtime is deterministic; this repo is the wiring diagram.
+
+name: tapestry-smoke
+version: "0.0.1"
+description: Mock trading stack for agentic GitHub Projects exploration
+
+components:
+  brain:
+    role: orchestrator
+    path: components/brain
+    emits: [SignalRequest, RiskCheck]
+    consumes: [MarketTick, FillEvent, StrategySignal]
+    status: stub
+
+  river:
+    role: data_ingress
+    path: components/river
+    emits: [MarketTick, BarClose]
+    consumes: [SubscriptionRequest]
+    status: stub
+
+  broker:
+    role: execution_gateway
+    path: components/broker
+    emits: [FillEvent, OrderAck]
+    consumes: [OrderIntent]
+    status: stub
+
+  cartridge:
+    role: strategy_plugin
+    path: components/cartridge
+    emits: [StrategySignal]
+    consumes: [MarketTick, BarClose]
+    status: stub
+
+  ledger:
+    role: audit_trail
+    path: components/ledger
+    emits: [PositionSnapshot]
+    consumes: [FillEvent]
+    status: stub
+
+pipes:
+  - from: river
+    to: cartridge
+    via: MarketTick
+  - from: river
+    to: brain
+    via: BarClose
+  - from: cartridge
+    to: brain
+    via: StrategySignal
+  - from: brain
+    to: broker
+    via: OrderIntent
+  - from: broker
+    to: ledger
+    via: FillEvent
+  - from: broker
+    to: brain
+    via: FillEvent
+
+project_board:
+  owner: SlimWojak
+  repo: smoke_tests
+  columns:
+    - Backlog
+    - Design
+    - Wiring
+    - Smoke Test
+    - Done

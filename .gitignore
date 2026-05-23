@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.cursor/mcp.json
+.tapestry/
+*.log
+.DS_Store
+results/*.md
+!results/TEMPLATE.md

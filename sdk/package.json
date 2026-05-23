@@ -1,0 +1,17 @@
+{
+  "name": "smoke-tests-sdk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke:list-projects": "tsx src/list-projects.ts",
+    "smoke:prompt": "tsx src/run-prompt.ts",
+    "orchestrate:tapestry": "tsx src/orchestrate-tapestry.ts"
+  },
+  "dependencies": {
+    "@cursor/sdk": "latest"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
