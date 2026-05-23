@@ -54,6 +54,8 @@ This is pure exploration — delete when done.
 
 **Findings summary:** [docs/FINDINGS.md](./docs/FINDINGS.md) — what we built, learned, and implications for a real trading stack.
 
+**Architecture one-pager:** [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — four layers, dispatcher, MCP vs SDK.
+
 ## Original smoke-test tracks
 
 See [`experiments/scenarios.md`](./experiments/scenarios.md) for generic S0–S5 scenarios and [`mcp/README.md`](./mcp/README.md) / [`sdk/README.md`](./sdk/README.md) for track details.

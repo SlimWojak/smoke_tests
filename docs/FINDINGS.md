@@ -140,6 +140,8 @@ RUNTIME       — BRAIN · RIVER · BROKER · ATOM              ← deterministi
 4. TradingView MCP for context (levels, annotations) — plumber layer only
 5. Keep ATOM in its own directory with stricter review rules than plumbing scripts
 
+See also [ARCHITECTURE.md](./ARCHITECTURE.md) for the four-layer model and dispatcher concept.
+
 ---
 
 ## Quick reference
