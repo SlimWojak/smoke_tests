@@ -52,6 +52,8 @@ cd sdk && npm run orchestrate:tapestry
 
 This is pure exploration — delete when done.
 
+**Findings summary:** [docs/FINDINGS.md](./docs/FINDINGS.md) — what we built, learned, and implications for a real trading stack.
+
 ## Original smoke-test tracks
 
 See [`experiments/scenarios.md`](./experiments/scenarios.md) for generic S0–S5 scenarios and [`mcp/README.md`](./mcp/README.md) / [`sdk/README.md`](./sdk/README.md) for track details.
