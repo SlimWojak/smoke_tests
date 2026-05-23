@@ -34,6 +34,9 @@ components:
     emits: [StrategySignal]
     consumes: [MarketTick, BarClose]
     status: stub
+    plugins:
+      - mean-reversion-v0
+      - momentum-v0
 
   ledger:
     role: audit_trail

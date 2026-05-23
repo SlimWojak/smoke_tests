@@ -25,12 +25,16 @@ OWNER_ID=$(gh api graphql -f query='
   }' -f login="$OWNER" --jq '.data.user.id')
 
 echo "→ Creating project: $PROJECT_TITLE"
-PROJECT_JSON=$(gh api graphql -f query='
+if ! PROJECT_JSON=$(gh api graphql -f query='
   mutation($ownerId: ID!, $title: String!) {
     createProjectV2(input: { ownerId: $ownerId, title: $title }) {
       projectV2 { id number url }
     }
-  }' -f ownerId="$OWNER_ID" -f title="$PROJECT_TITLE")
+  }' -f ownerId="$OWNER_ID" -f title="$PROJECT_TITLE" 2>&1); then
+  echo "  ⚠ Project creation failed (PAT needs Projects write). Creating issues only."
+  echo "  See docs/projects-pat-setup.md"
+  exec "$(dirname "$0")/bootstrap-issues.sh"
+fi
 
 PROJECT_ID=$(echo "$PROJECT_JSON" | jq -r '.data.createProjectV2.projectV2.id')
 PROJECT_NUMBER=$(echo "$PROJECT_JSON" | jq -r '.data.createProjectV2.projectV2.number')
